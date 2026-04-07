@@ -7,17 +7,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body style="display: block;"> {% if request.path != '/' %}
+<body style="display: block;">
+
+    {% if request.path != '/' and session.get('role') %}
         <div class="sidebar">
-            <h2><i class="fa-solid fa-graduation-cap"></i> ERP Pro</h2>
+            <h2><i class="fa-solid fa-graduation-cap"></i> 
+                {% if session.role == 'admin' %} Admin Panel 
+                {% elif session.role == 'faculty' %} Faculty Portal
+                {% else %} Student Portal {% endif %}
+            </h2>
             <a href="{{ url_for('dashboard') }}" class="{% if request.path == '/dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
-            <a href="{{ url_for('students') }}" class="{% if request.path == '/students' %}active{% endif %}"><i class="fa-solid fa-user-graduate"></i> Students</a>
+            
+            <a href="{{ url_for('students') }}" class="{% if request.path == '/students' %}active{% endif %}"><i class="fa-solid fa-user-graduate"></i> {% if session.role == 'student' %} My Profile {% else %} Students {% endif %}</a>
+            
+            {% if session.role != 'student' %}
             <a href="{{ url_for('faculty') }}"><i class="fa-solid fa-chalkboard-user"></i> Faculty</a>
+            {% endif %}
+            
             <a href="{{ url_for('attendance') }}"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
             <a href="{{ url_for('marks') }}"><i class="fa-solid fa-file-signature"></i> Results</a>
             <a href="{{ url_for('fees') }}"><i class="fa-solid fa-wallet"></i> Fees</a>
             <a href="{{ url_for('timetable') }}"><i class="fa-solid fa-clock"></i> Timetable</a>
-            <a href="{{ url_for('login') }}" style="margin-top: auto; color: var(--danger);"><i class="fa-solid fa-power-off"></i> Logout</a>
+            
+            <a href="{{ url_for('logout') }}" style="margin-top: auto; color: var(--danger);"><i class="fa-solid fa-power-off"></i> Logout</a>
         </div>
 
         <div class="main-content">

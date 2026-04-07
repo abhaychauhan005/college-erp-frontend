@@ -6,6 +6,22 @@
     <p style="color: #8f9bba;">Monitor student presence. System automatically flags low attendance.</p>
 </div>
 
+{% if session.role in ['admin', 'faculty'] %}
+<div class="card" style="margin-bottom: 25px; border-left: 4px solid var(--primary);">
+    <h3><i class="fa-solid fa-clipboard-user"></i> Mark Daily Attendance</h3>
+    <form action="{{ url_for('mark_attendance') }}" method="POST" style="display: flex; gap: 15px; margin-top: 15px; align-items: flex-end;">
+        <div style="flex-grow: 1;">
+            <label>Select Student</label>
+            <select name="student_name">
+                <option value="Rahul Kumar">Rahul Kumar</option>
+                <option value="Priya Sharma">Priya Sharma</option>
+            </select>
+        </div>
+        <button type="submit"><i class="fa-solid fa-plus"></i> Present Today</button>
+    </form>
+</div>
+{% endif %}
+
 <div class="card">
     <table>
         <tr>
